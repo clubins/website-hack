@@ -1,0 +1,134 @@
+{
+  "note": "Illustrative demo data. TradeGate is a demo environment: every company, price and lead time below is fictional.",
+  "currency": "EUR",
+  "products": [
+    {
+      "id": "tg-hub-7in1",
+      "name": "7-in-1 USB-C Hub",
+      "category": "USB-C hubs",
+      "description": "Aluminium 7-in-1 USB-C hub with 4K60 HDMI, gigabit Ethernet, 100 W power delivery pass-through, SD/microSD and 2x USB-A 3.2.",
+      "keywords": ["hub", "usb-c", "usb", "docking", "hdmi", "ethernet", "card reader"],
+      "manufacturerId": "mfr-yousheng"
+    },
+    {
+      "id": "tg-hub-4in1",
+      "name": "4-in-1 USB-C Mini Hub",
+      "category": "USB-C hubs",
+      "description": "Pocket-sized 4-in-1 USB-C hub: 2x USB-A 3.2, 4K30 HDMI and 100 W power delivery pass-through.",
+      "keywords": ["hub", "usb-c", "usb", "mini", "travel", "adapter"],
+      "manufacturerId": "mfr-yousheng"
+    },
+    {
+      "id": "tg-dock-12in1",
+      "name": "12-in-1 USB-C Docking Station",
+      "category": "USB-C hubs",
+      "description": "Desk docking station with triple 4K display output, 96 W host charging, 2.5G Ethernet, audio and 4x USB-A 3.2.",
+      "keywords": ["dock", "docking station", "usb-c", "triple display", "workstation"],
+      "manufacturerId": "mfr-lingxiao"
+    },
+    {
+      "id": "tg-psu-65w",
+      "name": "65 W GaN USB-C Wall Charger",
+      "category": "Power supplies",
+      "description": "Dual-port 65 W GaN wall charger with USB-C PD 3.0 and USB-A, foldable plug, EU/US/UK interchangeable heads.",
+      "keywords": ["charger", "gan", "power supply", "psu", "adapter", "usb-c"],
+      "manufacturerId": "mfr-mingrui"
+    },
+    {
+      "id": "tg-psu-100w",
+      "name": "100 W Dual-Port GaN Charger",
+      "category": "Power supplies",
+      "description": "100 W GaN II desktop charger, 2x USB-C + 1x USB-A, PD 3.1 and PPS, for laptops and fast-phone charging.",
+      "keywords": ["charger", "gan", "power supply", "psu", "100w", "usb-c"],
+      "manufacturerId": "mfr-mingrui"
+    },
+    {
+      "id": "tg-psu-din24",
+      "name": "24 V / 3 A DIN-Rail Power Supply",
+      "category": "Power supplies",
+      "description": "Industrial 72 W DIN-rail power supply, 100-240 VAC input, 24 VDC regulated output, short-circuit protected.",
+      "keywords": ["din rail", "industrial", "power supply", "24v", "psu", "control cabinet"],
+      "manufacturerId": "mfr-mingrui"
+    },
+    {
+      "id": "tg-led-24v100",
+      "name": "24 V 100 W Dimmable LED Driver",
+      "category": "LED drivers",
+      "description": "Constant-voltage LED driver for 24 V strips and fixtures, 0-10 V dimming, IP20, 5-year design life.",
+      "keywords": ["led driver", "24v", "dimmable", "constant voltage", "strip"],
+      "manufacturerId": "mfr-haishuo"
+    },
+    {
+      "id": "tg-led-12v60",
+      "name": "12 V 60 W LED Driver",
+      "category": "LED drivers",
+      "description": "Constant-voltage 12 V LED driver for signage and cabinet lighting, 60 W, slim housing, overload and short-circuit protection.",
+      "keywords": ["led driver", "12v", "signage", "cabinet", "constant voltage"],
+      "manufacturerId": "mfr-haishuo"
+    },
+    {
+      "id": "tg-mcu-wifi",
+      "name": "Dual-Core Wi-Fi MCU Module",
+      "category": "Microcontrollers",
+      "description": "Castellated dual-core Wi-Fi and Bluetooth LE MCU module with 520 KB SRAM, 4 MB flash, 2.4 GHz, FCC/CE-ready reference design.",
+      "keywords": ["mcu", "microcontroller", "wifi", "bluetooth", "module", "iot", "esp32"],
+      "manufacturerId": "mfr-kairun"
+    },
+    {
+      "id": "tg-mcu-m4",
+      "name": "Cortex-M4 Development Board",
+      "category": "Microcontrollers",
+      "description": "32-bit Cortex-M4 development board at 168 MHz with 1 MB flash, USB-C debug, CAN bus and Arduino-compatible headers.",
+      "keywords": ["mcu", "microcontroller", "dev board", "cortex", "arm", "can"],
+      "manufacturerId": "mfr-kairun"
+    },
+    {
+      "id": "tg-enc-alu120",
+      "name": "Aluminium Enclosure 120 x 80 mm",
+      "category": "Enclosures",
+      "description": "Extruded aluminium electronics enclosure, 120 x 80 x 45 mm, anodised, with wall mounts and optional end-panel cutouts.",
+      "keywords": ["enclosure", "case", "aluminium", "aluminum", "electronics housing"],
+      "manufacturerId": "mfr-hanlin"
+    },
+    {
+      "id": "tg-enc-ip67",
+      "name": "IP67 ABS Enclosure 160 x 120 mm",
+      "category": "Enclosures",
+      "description": "Sealed IP67 thermoplastic enclosure, 160 x 120 x 90 mm, transparent lid, cable-gland knockouts, -40 to +80 C.",
+      "keywords": ["enclosure", "ip67", "waterproof", "abs", "outdoor", "junction box"],
+      "manufacturerId": "mfr-hanlin"
+    },
+    {
+      "id": "tg-sens-th",
+      "name": "Temperature & Humidity Sensor Module",
+      "category": "Sensors",
+      "description": "I2C digital temperature and humidity sensor module, -40 to +85 C, +/-0.3 C accuracy, breakout with pull-ups.",
+      "keywords": ["sensor", "temperature", "humidity", "i2c", "climate"],
+      "manufacturerId": "mfr-tianhe"
+    },
+    {
+      "id": "tg-sens-pir",
+      "name": "PIR Motion Sensor Module",
+      "category": "Sensors",
+      "description": "Digital PIR motion sensor, 12 m detection range, 3.3-5 V operation, adjustable delay and sensitivity, lens included.",
+      "keywords": ["sensor", "pir", "motion", "occupancy", "presence"],
+      "manufacturerId": "mfr-tianhe"
+    },
+    {
+      "id": "tg-disp-tft43",
+      "name": "4.3\" IPS TFT Display Module",
+      "category": "Displays",
+      "description": "4.3-inch IPS TFT module, 480 x 272, 1000-nit brightness, SPI and parallel interface, capacitive-touch option.",
+      "keywords": ["display", "tft", "lcd", "ips", "hmi", "touch"],
+      "manufacturerId": "mfr-qiantang"
+    },
+    {
+      "id": "tg-cbl-usbc100",
+      "name": "USB-C 100 W E-Marked Cable, 1 m",
+      "category": "Cables",
+      "description": "E-marked USB-C to USB-C cable, 100 W / 5 A, USB 2.0 data, 1 m, braided jacket, 30 000-bend rated.",
+      "keywords": ["cable", "usb-c", "usb", "100w", "e-marked"],
+      "manufacturerId": "mfr-baichuan"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TradeGate Savings — Purchasing Analysis Demo</title>
+    <meta
+      name="description"
+      content="TradeGate purchasing analysis demo: scan an enterprise hardware shopping list and see per-line savings versus TradeGate source prices, computed in your browser on illustrative mock data."
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#savings-content">Skip to content</a>
+
+    <header class="tg-header">
+      <div class="tg-header-inner">
+        <a class="tg-wordmark" href="./">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6" />
+          </svg>
+          TradeGate
+        </a>
+        <span class="tg-badge"><span aria-hidden="true">●</span> Demo environment — mock data</span>
+        <nav class="tg-nav" aria-label="Main">
+          <a href="./">Overview</a>
+          <a href="api-docs.html">API Demo</a>
+          <a href="savings.html" aria-current="page">Savings Demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="savings-content">
+      <div class="tg-hero">
+        <p class="tg-kicker">Purchasing analysis · Illustrative data</p>
+        <h1>How much is your buying list overpaying?</h1>
+        <p>
+          Paste your monthly hardware list. TradeGate matches every line against the
+          catalog, finds the original manufacturer, and compares your current unit price
+          with the TradeGate source price — per line and across the whole year.
+        </p>
+        <p class="tg-hint">
+          Demo environment: fully client-side on illustrative mock data
+          (<code>tradegate/api/*.json</code>). Nothing you type leaves this page.
+        </p>
+      </div>
+
+      <section aria-labelledby="list-heading">
+        <h2 id="list-heading">Your shopping list</h2>
+        <p class="tg-muted">
+          Pre-loaded with an example enterprise list — edit the names, quantities and
+          prices, then scan. Add your own lines or remove any you don’t need.
+        </p>
+        <div class="tg-error" id="load-error" role="alert" hidden>
+          <p id="load-error-text"></p>
+          <button class="tg-button" type="button" id="retry-load">Retry loading catalog</button>
+        </div>
+        <form id="list-form">
+          <table class="tg-table">
+            <thead>
+              <tr>
+                <th scope="col">Line item</th>
+                <th scope="col" class="num">Units / month</th>
+                <th scope="col" class="num">Current unit price (€)</th>
+                <th scope="col"><span class="tg-hint">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="list-body"></tbody>
+          </table>
+          <div class="tg-console-row">
+            <button class="tg-button" type="button" id="add-row">+ Add line</button>
+            <button class="tg-button" type="button" id="reset-list">Reset example list</button>
+            <button class="tg-button" type="submit" id="scan" disabled>Scan catalog</button>
+            <span class="tg-hint" id="scan-status" aria-live="polite"></span>
+          </div>
+        </form>
+        <p class="tg-hint" id="empty-hint" hidden>
+          The list is empty — add a line to scan.
+        </p>
+      </section>
+
+      <section aria-labelledby="results-heading" id="results-section" hidden>
+        <h2 id="results-heading">Scan results</h2>
+        <table class="tg-table">
+          <thead>
+            <tr>
+              <th scope="col">Line item</th>
+              <th scope="col">Matched product</th>
+              <th scope="col" class="num">Current (€/unit)</th>
+              <th scope="col" class="num">TradeGate (€/unit)</th>
+              <th scope="col" class="num">Delta</th>
+              <th scope="col" class="num">Annual savings</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+        <dl class="tg-summary" id="summary">
+          <div class="tg-stat">
+            <dt>Current annual spend</dt>
+            <dd id="total-current">—</dd>
+          </div>
+          <div class="tg-stat">
+            <dt>With TradeGate prices</dt>
+            <dd id="total-tradegate">—</dd>
+          </div>
+          <div class="tg-stat">
+            <dt>Total annual savings</dt>
+            <dd class="tg-accent-text" id="total-savings">—</dd>
+          </div>
+          <div class="tg-stat">
+            <dt>Savings on matched lines</dt>
+            <dd id="total-percent">—</dd>
+          </div>
+        </dl>
+        <p class="tg-hint" id="results-note" aria-live="polite"></p>
+        <p class="tg-hint">
+          TradeGate price = best marketplace offer for the matched product; with a real
+          TradeGate mandate it is the original manufacturer’s wholesale tier. Totals cover
+          matched lines only; unmatched lines keep their current spend. Illustrative demo
+          data throughout.
+        </p>
+      </section>
+    </main>
+
+    <footer class="tg-footer">
+      <div class="tg-footer-inner">
+        <span>© 2026 TradeGate — a Clubins company</span>
+        <span>Illustrative demo data · no real suppliers, prices or lead times</span>
+      </div>
+    </footer>
+
+    <script src="assets/api.js"></script>
+    <script src="assets/savings.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const listBody = document.getElementById("list-body");
+        const listForm = document.getElementById("list-form");
+        const scanButton = document.getElementById("scan");
+        const scanStatus = document.getElementById("scan-status");
+        const emptyHint = document.getElementById("empty-hint");
+        const loadError = document.getElementById("load-error");
+        const loadErrorText = document.getElementById("load-error-text");
+        const resultsSection = document.getElementById("results-section");
+        const resultsBody = document.getElementById("results-body");
+        const resultsNote = document.getElementById("results-note");
+
+        const eur = (value) =>
+          value.toLocaleString("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
+
+        let datasets = null;
+
+        function readList() {
+          const lines = [];
+          for (const row of listBody.rows) {
+            const name = row.querySelector(".line-name").value.trim();
+            const quantityPerMonth = Number(row.querySelector(".line-qty").value);
+            const currentUnitPrice = Number(row.querySelector(".line-price").value);
+            if (!name || !Number.isFinite(quantityPerMonth) || !Number.isFinite(currentUnitPrice)) continue;
+            lines.push({ name, quantityPerMonth, currentUnitPrice });
+          }
+          return lines;
+        }
+
+        function addListRow(line) {
+          const row = listBody.insertRow();
+          const nameCell = row.insertCell();
+          const name = document.createElement("input");
+          name.type = "text";
+          name.className = "tg-input line-name";
+          name.value = line.name;
+          name.setAttribute("aria-label", "Line item name");
+          nameCell.appendChild(name);
+          const qtyCell = row.insertCell();
+          qtyCell.className = "num";
+          const qty = document.createElement("input");
+          qty.type = "number";
+          qty.className = "tg-input line-qty";
+          qty.min = "0";
+          qty.step = "1";
+          qty.value = String(line.quantityPerMonth);
+          qty.setAttribute("aria-label", "Units per month");
+          qtyCell.appendChild(qty);
+          const priceCell = row.insertCell();
+          priceCell.className = "num";
+          const price = document.createElement("input");
+          price.type = "number";
+          price.className = "tg-input line-price";
+          price.min = "0";
+          price.step = "0.01";
+          price.value = String(line.currentUnitPrice);
+          price.setAttribute("aria-label", "Current unit price in euro");
+          priceCell.appendChild(price);
+          const removeCell = row.insertCell();
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "tg-button";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", "Remove line: " + line.name);
+          remove.addEventListener("click", () => {
+            row.remove();
+            updateEmptyState();
+          });
+          removeCell.appendChild(remove);
+        }
+
+        function updateEmptyState() {
+          emptyHint.hidden = listBody.rows.length > 0;
+          scanButton.disabled = !datasets || listBody.rows.length === 0;
+        }
+
+        function renderResults(report) {
+          resultsBody.textContent = "";
+          for (const line of report.lines) {
+            const row = document.createElement("tr");
+            if (!line.matched) row.className = "tg-nomatch";
+            else if (line.unitDeltaPercent >= 50) row.className = "tg-overpriced";
+            const cells = [
+              line.name,
+              line.matched ? line.productName : "no match",
+              line.matched ? eur(line.currentUnitPrice) : eur(line.currentUnitPrice),
+              line.matched ? eur(line.tradeGateUnitPrice) : "—",
+              line.matched
+                ? "-" + eur(line.unitDelta).slice(0, 0) + eur(line.unitDelta) + " (" + line.unitDeltaPercent + "%)"
+                : "—",
+              line.matched ? eur(line.annualSavings) : "—",
+            ];
+            // Delta cell: show the per-unit saving with sign clarity.
+            cells[4] = line.matched
+              ? "−" + eur(line.unitDelta) + " (" + line.unitDeltaPercent + "%)"
+              : "—";
+            for (const [index, text] of cells.entries()) {
+              const cell = row.insertCell();
+              cell.textContent = text;
+              if (index >= 2) cell.className = "num" + (index === 4 && line.matched ? " tg-delta" : "");
+              if (index === 2 && line.matched && line.unitDeltaPercent >= 50) cell.classList.add("tg-current");
+            }
+            resultsBody.appendChild(row);
+          }
+          document.getElementById("total-current").textContent = eur(report.totals.currentAnnual);
+          document.getElementById("total-tradegate").textContent = eur(report.totals.tradeGateAnnual);
+          document.getElementById("total-savings").textContent = eur(report.totals.totalAnnualSavings);
+          document.getElementById("total-percent").textContent = report.totals.savingsPercent + "%";
+          resultsNote.textContent =
+            report.matchedCount + " of " + report.lines.length + " lines matched (" +
+            report.unmatchedCount + " without a catalog match). Annual savings cover matched lines only.";
+          resultsSection.hidden = false;
+          resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        async function loadCatalog() {
+          loadError.hidden = true;
+          scanButton.disabled = true;
+          scanStatus.textContent = "Loading catalog…";
+          try {
+            datasets = {};
+            for (const [name, file] of Object.entries(TradeGateAPI.DATASET_FILES)) {
+              const response = await fetch(file);
+              if (!response.ok) throw new Error(file + ": HTTP " + response.status);
+              datasets[name] = await response.json();
+            }
+            scanStatus.textContent = "Catalog loaded — ready to scan.";
+          } catch (error) {
+            datasets = null;
+            loadErrorText.textContent =
+              "The demo catalog could not be loaded (" + (error.message || "unknown error") +
+              "). Serve the site over HTTP (e.g. python3 -m http.server) and retry.";
+            loadError.hidden = false;
+            scanStatus.textContent = "";
+          } finally {
+            updateEmptyState();
+          }
+        }
+
+        function runScan(event) {
+          event.preventDefault();
+          if (!datasets) return;
+          const lines = readList();
+          if (lines.length === 0) {
+            resultsSection.hidden = true;
+            updateEmptyState();
+            return;
+          }
+          scanButton.disabled = true;
+          scanStatus.textContent = "Scanning " + lines.length + " lines…";
+          // Compute on the next tick so the button state paints first.
+          window.setTimeout(() => {
+            const report = TradeGateSavings.calculateSavings(datasets, lines);
+            renderResults(report);
+            scanStatus.textContent = "Scan complete.";
+            scanButton.disabled = false;
+            updateEmptyState();
+          }, 50);
+        }
+
+        document.getElementById("add-row").addEventListener("click", () => {
+          addListRow({ name: "", quantityPerMonth: 100, currentUnitPrice: 10 });
+          updateEmptyState();
+        });
+        document.getElementById("reset-list").addEventListener("click", () => {
+          listBody.textContent = "";
+          for (const line of TradeGateSavings.DEFAULT_SHOPPING_LIST) addListRow(line);
+          updateEmptyState();
+        });
+        document.getElementById("retry-load").addEventListener("click", loadCatalog);
+        listForm.addEventListener("submit", runScan);
+        loadCatalog();
+        document.getElementById("reset-list").click();
+      })();
+    </script>
+  </body>
+</html>

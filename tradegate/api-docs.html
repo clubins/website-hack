@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TradeGate API — Product Search, Manufacturer Matching, Offer Comparison</title>
+    <meta
+      name="description"
+      content="TradeGate demo API documentation: product search, original-manufacturer matching and marketplace offer comparison on illustrative mock data — try it live in the browser."
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/demo.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#api-content">Skip to content</a>
+
+    <header class="tg-header">
+      <div class="tg-header-inner">
+        <a class="tg-wordmark" href="./">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6" />
+          </svg>
+          TradeGate
+        </a>
+        <span class="tg-badge"><span aria-hidden="true">●</span> Demo environment — mock data</span>
+        <nav class="tg-nav" aria-label="Main">
+          <a href="./">Overview</a>
+          <a href="api-docs.html" aria-current="page">API Demo</a>
+          <a href="savings.html">Savings Demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="api-content">
+      <div class="tg-hero">
+        <p class="tg-kicker">Live API demo · Illustrative data</p>
+        <h1>The TradeGate API</h1>
+        <p>
+          Three endpoints power the TradeGate flow: find products, collapse dozens of
+          marketplace offers into the one factory that originally builds the product, and
+          compare supplier pricing side by side. This page runs the real demo service
+          layer in your browser — no server, no sign-up.
+        </p>
+        <p class="tg-hint">
+          Demo environment: all datasets are illustrative and shipped statically in
+          <code>tradegate/api/*.json</code>. Company names, prices and lead times are
+          fictional. In production these endpoints are served by the TradeGate backend.
+        </p>
+      </div>
+
+      <section aria-labelledby="datasets-heading">
+        <h2 id="datasets-heading">Datasets</h2>
+        <p class="tg-muted">
+          Every response below is computed from three static JSON files — the same files
+          the try-it console reads.
+        </p>
+        <div class="tg-card">
+          <table class="tg-table">
+            <thead>
+              <tr><th scope="col">File</th><th scope="col">Schema</th><th scope="col">Content</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>api/products.json</code></td>
+                <td><code>{ id, name, category, description, keywords[], manufacturerId }</code></td>
+                <td>16 products across USB-C hubs, power supplies, LED drivers, microcontrollers, enclosures, sensors, displays and cables</td>
+              </tr>
+              <tr>
+                <td><code>api/manufacturers.json</code></td>
+                <td><code>{ id, name, profile, location, moq, productIds[], priceTiers[] }</code></td>
+                <td>9 original manufacturers (OEM/factory profiles) with MOQ and wholesale price tiers</td>
+              </tr>
+              <tr>
+                <td><code>api/offers.json</code></td>
+                <td><code>{ id, productId, supplier, unitPrice, moq, leadTimeDays }</code></td>
+                <td>48 marketplace offers, three per product, from fictional trading companies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="endpoints-heading">
+        <h2 id="endpoints-heading">Endpoints</h2>
+
+        <div class="tg-card">
+          <h3><span class="tg-endpoint-label">GET /api/products?q={query}</span> <code>searchProducts(query)</code></h3>
+          <p>
+            Full-text search over the catalog. Name matches rank highest, then keywords,
+            then description and category. Returns up to 8 hits with relevance scores.
+          </p>
+          <h3>Request</h3>
+          <pre><code>GET /api/products?q=USB-C%20hub
+
+// client-side:
+const response = await tradeGate.searchProducts("USB-C hub");</code></pre>
+          <h3>Response</h3>
+          <pre><code>{
+  "query": "USB-C hub",
+  "count": 8,
+  "results": [
+    {
+      "id": "tg-hub-4in1",
+      "name": "4-in-1 USB-C Mini Hub",
+      "category": "USB-C hubs",
+      "description": "Pocket-sized 4-in-1 USB-C hub: 2x USB-A 3.2, 4K30 HDMI and 100 W power delivery pass-through.",
+      "manufacturerId": "mfr-yousheng",
+      "score": 12
+    },
+    {
+      "id": "tg-hub-7in1",
+      "name": "7-in-1 USB-C Hub",
+      "category": "USB-C hubs",
+      "description": "Aluminium 7-in-1 USB-C hub with 4K60 HDMI, gigabit Ethernet, 100 W power delivery pass-through, SD/microSD and 2x USB-A 3.2.",
+      "manufacturerId": "mfr-yousheng",
+      "score": 12
+    },
+    {
+      "id": "tg-dock-12in1",
+      "name": "12-in-1 USB-C Docking Station",
+      "category": "USB-C hubs",
+      "description": "Desk docking station with triple 4K display output, 96 W host charging, 2.5G Ethernet, audio and 4x USB-A 3.2.",
+      "manufacturerId": "mfr-lingxiao",
+      "score": 8.5
+    },
+    {
+      "id": "tg-cbl-usbc100",
+      "name": "USB-C 100 W E-Marked Cable, 1 m",
+      "category": "Cables",
+      "description": "E-marked USB-C to USB-C cable, 100 W / 5 A, USB 2.0 data, 1 m, braided jacket, 30 000-bend rated.",
+      "manufacturerId": "mfr-baichuan",
+      "score": 7.5
+    },
+    {
+      "id": "tg-psu-65w",
+      "name": "65 W GaN USB-C Wall Charger",
+      "category": "Power supplies",
+      "description": "Dual-port 65 W GaN wall charger with USB-C PD 3.0 and USB-A, foldable plug, EU/US/UK interchangeable heads.",
+      "manufacturerId": "mfr-mingrui",
+      "score": 7
+    },
+    {
+      "id": "tg-psu-100w",
+      "name": "100 W Dual-Port GaN Charger",
+      "category": "Power supplies",
+      "description": "100 W GaN II desktop charger, 2x USB-C + 1x USB-A, PD 3.1 and PPS, for laptops and fast-phone charging.",
+      "manufacturerId": "mfr-mingrui",
+      "score": 5
+    },
+    {
+      "id": "tg-mcu-m4",
+      "name": "Cortex-M4 Development Board",
+      "category": "Microcontrollers",
+      "description": "32-bit Cortex-M4 development board at 168 MHz with 1 MB flash, USB-C debug, CAN bus and Arduino-compatible headers.",
+      "manufacturerId": "mfr-kairun",
+      "score": 4.5
+    },
+    {
+      "id": "tg-enc-alu120",
+      "name": "Aluminium Enclosure 120 x 80 mm",
+      "category": "Enclosures",
+      "description": "Extruded aluminium electronics enclosure, 120 x 80 x 45 mm, anodised, with wall mounts and optional end-panel cutouts.",
+      "manufacturerId": "mfr-hanlin",
+      "score": 4
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <div class="tg-card">
+          <h3><span class="tg-endpoint-label">GET /api/products/{id}/manufacturer</span> <code>matchManufacturer(productId)</code></h3>
+          <p>
+            The TradeGate core: all marketplace offers for a product collapse to
+            <strong>exactly one original manufacturer</strong> — the OEM/factory that
+            builds it — with MOQ and wholesale price tiers.
+          </p>
+          <h3>Request</h3>
+          <pre><code>GET /api/products/tg-hub-7in1/manufacturer
+
+// client-side:
+const response = await tradeGate.matchManufacturer("tg-hub-7in1");</code></pre>
+          <h3>Response</h3>
+          <pre><code>{
+  "product": {
+    "id": "tg-hub-7in1",
+    "name": "7-in-1 USB-C Hub",
+    "category": "USB-C hubs"
+  },
+  "manufacturer": {
+    "id": "mfr-yousheng",
+    "name": "Shenzhen Yousheng Electronics Co., Ltd.",
+    "profile": "OEM/ODM hub and docking-station factory with 8 SMT lines, in-house tooling and full HDMI/USB-IF compliance lab.",
+    "location": "Bao'an District, Shenzhen, Guangdong",
+    "moq": 500,
+    "productIds": [
+      "tg-hub-7in1",
+      "tg-hub-4in1"
+    ],
+    "priceTiers": [
+      {
+        "units": 500,
+        "unitPrice": 13.6
+      },
+      {
+        "units": 5000,
+        "unitPrice": 11.2
+      },
+      {
+        "units": 50000,
+        "unitPrice": 9.8
+      }
+    ]
+  },
+  "marketplaceOffersCollapsed": 3
+}</code></pre>
+        </div>
+
+        <div class="tg-card">
+          <h3><span class="tg-endpoint-label">GET /api/products/{id}/offers</span> <code>compareOffers(productId)</code></h3>
+          <p>
+            All marketplace offers for one product, cheapest first, with the unit-price
+            spread across suppliers.
+          </p>
+          <h3>Request</h3>
+          <pre><code>GET /api/products/tg-hub-7in1/offers
+
+// client-side:
+const response = await tradeGate.compareOffers("tg-hub-7in1");</code></pre>
+          <h3>Response</h3>
+          <pre><code>{
+  "product": {
+    "id": "tg-hub-7in1",
+    "name": "7-in-1 USB-C Hub",
+    "category": "USB-C hubs"
+  },
+  "currency": "EUR",
+  "count": 3,
+  "bestUnitPrice": 17.9,
+  "worstUnitPrice": 27.9,
+  "spreadPercent": 55.9,
+  "offers": [
+    {
+      "id": "off-001",
+      "productId": "tg-hub-7in1",
+      "supplier": "ComponentHub Europe B.V.",
+      "unitPrice": 17.9,
+      "moq": 50,
+      "leadTimeDays": 3
+    },
+    {
+      "id": "off-002",
+      "productId": "tg-hub-7in1",
+      "supplier": "MegaParts Trading Ltd.",
+      "unitPrice": 22.4,
+      "moq": 100,
+      "leadTimeDays": 6
+    },
+    {
+      "id": "off-003",
+      "productId": "tg-hub-7in1",
+      "supplier": "Vantage Sourcing Co.",
+      "unitPrice": 27.9,
+      "moq": 20,
+      "leadTimeDays": 8
+    }
+  ]
+}</code></pre>
+        </div>
+      </section>
+
+      <section aria-labelledby="console-heading">
+        <h2 id="console-heading">Try it</h2>
+        <p class="tg-muted">
+          Runs against the shipped mock datasets, right here in your browser. Pick an
+          endpoint, type a query (e.g. <code>USB-C hub</code>) or a product id (e.g.
+          <code>tg-hub-7in1</code>), and inspect the JSON response.
+        </p>
+        <div class="tg-card">
+          <form id="console-form">
+            <div class="tg-console-row">
+              <label class="tg-hint" for="console-endpoint">Endpoint</label>
+              <label class="tg-hint" for="console-query">Query / product id</label>
+            </div>
+            <div class="tg-console-row">
+              <select class="tg-input" id="console-endpoint" name="endpoint">
+                <option value="searchProducts">GET /api/products?q=… — searchProducts</option>
+                <option value="matchManufacturer">GET /api/products/{id}/manufacturer — matchManufacturer</option>
+                <option value="compareOffers">GET /api/products/{id}/offers — compareOffers</option>
+              </select>
+              <input
+                class="tg-input"
+                id="console-query"
+                name="query"
+                type="text"
+                list="console-product-ids"
+                value="USB-C hub"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Query or product id"
+              />
+              <datalist id="console-product-ids"></datalist>
+              <button class="tg-button" type="submit" id="console-run">Run</button>
+            </div>
+          </form>
+          <div class="tg-error" id="console-error" role="alert" hidden></div>
+          <p class="tg-hint" id="console-status" aria-live="polite"></p>
+          <pre id="console-output" aria-label="JSON response">{ "hint": "Run a query to see the live JSON response." }</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tg-footer">
+      <div class="tg-footer-inner">
+        <span>© 2026 TradeGate — a Clubins company</span>
+        <span>Illustrative demo data · no real suppliers, prices or lead times</span>
+      </div>
+    </footer>
+
+    <script src="assets/api.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        const form = document.getElementById("console-form");
+        const endpointSelect = document.getElementById("console-endpoint");
+        const queryInput = document.getElementById("console-query");
+        const runButton = document.getElementById("console-run");
+        const output = document.getElementById("console-output");
+        const status = document.getElementById("console-status");
+        const errorBox = document.getElementById("console-error");
+
+        let api = null;
+
+        function showError(message) {
+          errorBox.textContent = message;
+          errorBox.hidden = false;
+        }
+
+        function clearError() {
+          errorBox.hidden = true;
+          errorBox.textContent = "";
+        }
+
+        function setBusy(busy) {
+          runButton.disabled = busy;
+          runButton.textContent = busy ? "Loading…" : "Run";
+        }
+
+        function pickDefaultQuery(endpoint) {
+          return endpoint === "searchProducts" ? "USB-C hub" : "tg-hub-7in1";
+        }
+
+        // Product ids as type-ahead suggestions once the catalog is loaded.
+        function fillProductIds(products) {
+          const datalist = document.getElementById("console-product-ids");
+          for (const product of products.products) {
+            const option = document.createElement("option");
+            option.value = product.id;
+            option.label = product.name;
+            datalist.appendChild(option);
+          }
+        }
+
+        async function runQuery(event) {
+          event.preventDefault();
+          if (!api) return;
+          const query = queryInput.value.trim();
+          if (!query) {
+            queryInput.setAttribute("aria-invalid", "true");
+            status.textContent = "Enter a query or product id first.";
+            return;
+          }
+          queryInput.removeAttribute("aria-invalid");
+          clearError();
+          setBusy(true);
+          status.textContent = "Running " + endpointSelect.value + "…";
+          try {
+            const response =
+              endpointSelect.value === "searchProducts"
+                ? await api.searchProducts(query)
+                : endpointSelect.value === "matchManufacturer"
+                  ? await api.matchManufacturer(query)
+                  : await api.compareOffers(query);
+            output.textContent = JSON.stringify(response, null, 2);
+            status.textContent =
+              endpointSelect.value + " → OK (" + new Date().toISOString() + ")";
+          } catch (error) {
+            output.textContent = JSON.stringify(
+              { error: { status: error.status || 500, code: error.code || "internal_error", message: error.message } },
+              null,
+              2,
+            );
+            status.textContent =
+              endpointSelect.value + " → HTTP " + (error.status || 500) + " " + (error.code || "internal_error");
+          } finally {
+            setBusy(false);
+          }
+        }
+
+        async function init() {
+          clearError();
+          setBusy(true);
+          status.textContent = "Loading catalog…";
+          try {
+            // Loading here (instead of initTradeGateAPI) keeps one fetch per
+            // dataset and gives the datalist direct access to the catalog.
+            const datasets = {};
+            for (const [name, file] of Object.entries(TradeGateAPI.DATASET_FILES)) {
+              const response = await fetch(file);
+              if (!response.ok)
+                throw new Error(file + ": HTTP " + response.status);
+              datasets[name] = await response.json();
+            }
+            api = TradeGateAPI.createTradeGateAPI(datasets);
+            fillProductIds(datasets.products);
+            status.textContent = "Catalog loaded — ready.";
+          } catch (error) {
+            status.textContent = "";
+            showError(
+              "The demo datasets could not be loaded (" +
+                (error.message || "unknown error") +
+                "). Serve this site over HTTP (e.g. python3 -m http.server) and retry.",
+            );
+          } finally {
+            setBusy(false);
+          }
+        }
+
+        endpointSelect.addEventListener("change", () => {
+          queryInput.value = pickDefaultQuery(endpointSelect.value);
+        });
+        form.addEventListener("submit", runQuery);
+        init();
+      })();
+    </script>
+  </body>
+</html>
