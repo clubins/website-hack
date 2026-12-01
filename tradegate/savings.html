@@ -58,7 +58,8 @@
           <button class="tg-button" type="button" id="retry-load">Retry loading catalog</button>
         </div>
         <form id="list-form">
-          <table class="tg-table">
+          <div class="tg-table-wrap">
+            <table class="tg-table">
             <thead>
               <tr>
                 <th scope="col">Line item</th>
@@ -83,7 +84,8 @@
 
       <section aria-labelledby="results-heading" id="results-section" hidden>
         <h2 id="results-heading">Scan results</h2>
-        <table class="tg-table">
+        <div class="tg-table-wrap">
+          <table class="tg-table">
           <thead>
             <tr>
               <th scope="col">Line item</th>
@@ -96,6 +98,7 @@
           </thead>
           <tbody id="results-body"></tbody>
         </table>
+        </div>
         <dl class="tg-summary" id="summary">
           <div class="tg-stat">
             <dt>Current annual spend</dt>
