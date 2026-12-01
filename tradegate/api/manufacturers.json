@@ -1,0 +1,123 @@
+{
+  "note": "Illustrative demo data. TradeGate is a demo environment: every company, price and lead time below is fictional.",
+  "currency": "EUR",
+  "manufacturers": [
+    {
+      "id": "mfr-yousheng",
+      "name": "Shenzhen Yousheng Electronics Co., Ltd.",
+      "profile": "OEM/ODM hub and docking-station factory with 8 SMT lines, in-house tooling and full HDMI/USB-IF compliance lab.",
+      "location": "Bao'an District, Shenzhen, Guangdong",
+      "moq": 500,
+      "productIds": ["tg-hub-7in1", "tg-hub-4in1"],
+      "priceTiers": [
+        { "units": 500, "unitPrice": 13.6 },
+        { "units": 5000, "unitPrice": 11.2 },
+        { "units": 50000, "unitPrice": 9.8 }
+      ]
+    },
+    {
+      "id": "mfr-lingxiao",
+      "name": "Shenzhen Lingxiao Digital Technology Co., Ltd.",
+      "profile": "Docking-station and video-conversion OEM with own PCB assembly, firmware team and multi-display compliance testing.",
+      "location": "Longgang District, Shenzhen, Guangdong",
+      "moq": 500,
+      "productIds": ["tg-dock-12in1"],
+      "priceTiers": [
+        { "units": 500, "unitPrice": 29.5 },
+        { "units": 5000, "unitPrice": 24.8 },
+        { "units": 50000, "unitPrice": 21.9 }
+      ]
+    },
+    {
+      "id": "mfr-mingrui",
+      "name": "Foshan Mingrui Power Technology Co., Ltd.",
+      "profile": "Switched-mode power-supply and GaN adapter factory, ISO 9001, own transformer winding and burn-in lines.",
+      "location": "Foshan, Guangdong",
+      "moq": 1000,
+      "productIds": ["tg-psu-65w", "tg-psu-100w", "tg-psu-din24"],
+      "priceTiers": [
+        { "units": 1000, "unitPrice": 8.75 },
+        { "units": 10000, "unitPrice": 7.15 },
+        { "units": 100000, "unitPrice": 6.3 }
+      ]
+    },
+    {
+      "id": "mfr-haishuo",
+      "name": "Ningbo Haishuo Optoelectronics Co., Ltd.",
+      "profile": "LED driver and optoelectronics plant with own EMC chamber; specialises in constant-voltage and 0-10 V dimmable drivers.",
+      "location": "Ningbo, Zhejiang",
+      "moq": 500,
+      "productIds": ["tg-led-24v100", "tg-led-12v60"],
+      "priceTiers": [
+        { "units": 500, "unitPrice": 12.9 },
+        { "units": 5000, "unitPrice": 10.4 },
+        { "units": 50000, "unitPrice": 9.1 }
+      ]
+    },
+    {
+      "id": "mfr-kairun",
+      "name": "Shenzhen Kairun Semiconductor Technology",
+      "profile": "Module house assembling castellated MCU modules and dev boards; reflow, RF calibration and firmware pre-flash on site.",
+      "location": "Nanshan District, Shenzhen, Guangdong",
+      "moq": 1000,
+      "productIds": ["tg-mcu-wifi", "tg-mcu-m4"],
+      "priceTiers": [
+        { "units": 1000, "unitPrice": 4.95 },
+        { "units": 10000, "unitPrice": 3.85 },
+        { "units": 100000, "unitPrice": 3.2 }
+      ]
+    },
+    {
+      "id": "mfr-hanlin",
+      "name": "Dongguan Hanlin Precision Mould Co., Ltd.",
+      "profile": "CNC and injection-moulding enclosure specialist with own tool room; anodising and IP-sealing partners nearby.",
+      "location": "Dongguan, Guangdong",
+      "moq": 300,
+      "productIds": ["tg-enc-alu120", "tg-enc-ip67"],
+      "priceTiers": [
+        { "units": 300, "unitPrice": 5.4 },
+        { "units": 3000, "unitPrice": 4.1 },
+        { "units": 30000, "unitPrice": 3.55 }
+      ]
+    },
+    {
+      "id": "mfr-tianhe",
+      "name": "Zhuhai Tianhe Sensors Co., Ltd.",
+      "profile": "Sensor-module manufacturer with climate chamber and automated calibration lines for temperature, humidity and PIR sensing.",
+      "location": "Zhuhai, Guangdong",
+      "moq": 1000,
+      "productIds": ["tg-sens-th", "tg-sens-pir"],
+      "priceTiers": [
+        { "units": 1000, "unitPrice": 2.65 },
+        { "units": 10000, "unitPrice": 1.95 },
+        { "units": 100000, "unitPrice": 1.55 }
+      ]
+    },
+    {
+      "id": "mfr-qiantang",
+      "name": "Hangzhou Qiantang Display Technology Co., Ltd.",
+      "profile": "TFT display-module integrator with bonding and backlight assembly lines; standard and sunlight-readable grades.",
+      "location": "Hangzhou, Zhejiang",
+      "moq": 500,
+      "productIds": ["tg-disp-tft43"],
+      "priceTiers": [
+        { "units": 500, "unitPrice": 11.8 },
+        { "units": 5000, "unitPrice": 9.6 },
+        { "units": 50000, "unitPrice": 8.4 }
+      ]
+    },
+    {
+      "id": "mfr-baichuan",
+      "name": "Shenzhen Baichuan Cable Co., Ltd.",
+      "profile": "Cable-assembly factory with UL/VDE certified lines, automated braiding and 100% electrical testing on e-marked USB-C cables.",
+      "location": "Guangming District, Shenzhen, Guangdong",
+      "moq": 2000,
+      "productIds": ["tg-cbl-usbc100"],
+      "priceTiers": [
+        { "units": 2000, "unitPrice": 1.85 },
+        { "units": 20000, "unitPrice": 1.35 },
+        { "units": 200000, "unitPrice": 1.1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+/*
+ * TradeGate demo pages — demo-specific layer on top of the shared
+ * tradegate.css (header/footer/hero/cards/buttons/typography live there).
+ * This file only styles the interactive demo components: tables, the
+ * try-it console, forms, results summary and status colors.
+ */
+
+:root {
+  /* Status colors the shared sheet does not define. */
+  --tg-green: #4cc38a;
+  --tg-red: #e5646c;
+  --tg-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, monospace;
+}
+
+/* Code blocks */
+
+pre {
+  background: var(--tg-surface-2);
+  border: 1px solid var(--tg-edge);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: var(--tg-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin: 0.6rem 0 0;
+}
+
+code { font-family: var(--tg-mono); font-size: 0.85em; }
+
+p code, td code, li code {
+  background: var(--tg-surface-2);
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+}
+
+.tg-endpoint-label {
+  display: inline-block;
+  font-family: var(--tg-mono);
+  font-size: 0.8rem;
+  color: var(--tg-green);
+  background: color-mix(in srgb, var(--tg-green) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tg-green) 40%, transparent);
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+}
+
+/* Try-it console & forms */
+
+.tg-console-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  align-items: center;
+}
+
+.tg-input {
+  flex: 1 1 14rem;
+  background: var(--tg-surface-2);
+  border: 1px solid var(--tg-edge);
+  border-radius: 999px;
+  color: var(--tg-ink);
+  font: inherit;
+  padding: 0.55rem 0.9rem;
+}
+.tg-input:focus-visible { outline: 2px solid var(--tg-brass); outline-offset: 1px; }
+.tg-input[aria-invalid="true"] { border-color: var(--tg-red); }
+
+select.tg-input { flex: 0 1 16rem; min-width: 0; }
+
+.tg-button[disabled] { opacity: 0.55; cursor: progress; transform: none; }
+
+.tg-error {
+  border: 1px solid color-mix(in srgb, var(--tg-red) 60%, transparent);
+  background: color-mix(in srgb, var(--tg-red) 10%, transparent);
+  color: var(--tg-ink);
+  border-radius: var(--tg-radius-card);
+  padding: 0.7rem 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.tg-hint { color: var(--tg-ink-muted); font-size: 0.85rem; }
+.tg-muted { color: var(--tg-ink-muted); }
+
+/* Tables */
+
+.tg-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tg-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+}
+
+.tg-table th, .tg-table td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--tg-edge);
+  vertical-align: top;
+}
+
+.tg-table th {
+  color: var(--tg-ink-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tg-table td.num, .tg-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tg-table input.tg-input { padding: 0.35rem 0.8rem; width: 100%; min-width: 4rem; }
+
+/* Small ghost-styled remove button created by savings.js */
+.tg-table .tg-button {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  border-color: var(--tg-edge);
+  color: var(--tg-ink-muted);
+  background: transparent;
+}
+.tg-table .tg-button:hover { border-color: var(--tg-red); color: var(--tg-red); transform: none; }
+
+.tg-delta { color: var(--tg-green); font-weight: 600; }
+.tg-nomatch { color: var(--tg-ink-muted); font-style: italic; }
+.tg-overpriced .tg-current { color: var(--tg-red); font-weight: 600; }
+
+/* Savings summary */
+
+.tg-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.tg-stat {
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-edge);
+  border-radius: var(--tg-radius-card);
+  padding: 0.9rem 1rem;
+}
+
+.tg-stat dt { color: var(--tg-ink-muted); font-size: 0.8rem; margin: 0 0 0.2rem; }
+.tg-stat dd { margin: 0; font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tg-stat dd.tg-accent-text { color: var(--tg-brass-strong); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 40rem) {
+  .tg-table td, .tg-table th { padding: 0.45rem 0.4rem; }
+}
