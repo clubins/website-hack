@@ -349,26 +349,21 @@ test("tradegate css uses dedicated tokens and only local fonts", () => {
 test("tradegate landing links to the api-docs and savings demo flows", () => {
   for (const file of ["tradegate/index.html", "tradegate/de/index.html"]) {
     const html = read(file);
+    // The demo pages live in tradegate/, next to the EN landing and one
+    // level above the DE landing.
     for (const [link, target] of [
-      ["../api-docs.html", "../../api-docs.html"],
-      ["../savings.html", "../../savings.html"],
+      ["api-docs.html", "../api-docs.html"],
+      ["savings.html", "../savings.html"],
     ]) {
       const expected = file === "tradegate/index.html" ? link : target;
       assert.ok(
         html.includes(`href="${expected}"`),
         `${file}: missing link to ${expected}`,
       );
-      // The demo pages themselves land with PR2 (feat/tradegate-demo-api).
-      // Until that branch merges, only the link shape is checked here;
-      // once present, the target must resolve.
-      if (
-        fs.existsSync(path.resolve(root, path.dirname(file), expected)) ||
-        fs.existsSync(path.join(root, "api-docs.html"))
-      )
-        assert.ok(
-          fs.existsSync(path.resolve(root, path.dirname(file), expected)),
-          `${file}: demo target ${expected} missing`,
-        );
+      assert.ok(
+        fs.existsSync(path.resolve(root, path.dirname(file), expected)),
+        `${file}: demo target ${expected} missing`,
+      );
     }
   }
 });
