@@ -11,6 +11,7 @@ permissions:
 jobs:
   static-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,3 +23,5 @@ jobs:
         run: node --test tests/site.test.cjs
       - name: TradeGate Demo-Daten und Demo-Logik
         run: node --test tests/tradegate-api.test.cjs tests/tradegate-savings.test.cjs
+      - name: Linkcheck über lokalen statischen Server
+        run: node --test tests/linkcheck.cjs
