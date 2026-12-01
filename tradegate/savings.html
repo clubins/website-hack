@@ -8,35 +8,36 @@
       name="description"
       content="TradeGate purchasing analysis demo: scan an enterprise hardware shopping list and see per-line savings versus TradeGate source prices, computed in your browser on illustrative mock data."
     />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#060606" />
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/tradegate.css" />
     <link rel="stylesheet" href="assets/demo.css" />
   </head>
   <body>
     <a class="skip-link" href="#savings-content">Skip to content</a>
 
     <header class="tg-header">
-      <div class="tg-header-inner">
-        <a class="tg-wordmark" href="./">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6" />
+      <div class="wrap tg-nav">
+        <a class="tg-wordmark" href="index.html" aria-label="TradeGate — home">
+          <svg viewBox="0 0 24 30" aria-hidden="true">
+            <path d="M12 1 23 15 12 29 1 15Z" fill="none" stroke="currentColor" />
+            <path d="m12 7 6 8-6 8-6-8Z" fill="currentColor" />
           </svg>
           TradeGate
         </a>
-        <span class="tg-badge"><span aria-hidden="true">●</span> Demo environment — mock data</span>
-        <nav class="tg-nav" aria-label="Main">
-          <a href="./">Overview</a>
-          <a href="api-docs.html">API Demo</a>
-          <a href="savings.html" aria-current="page">Savings Demo</a>
+        <nav class="tg-nav-links" aria-label="Main navigation">
+          <a href="index.html">Overview</a><a href="api-docs.html">API Demo</a
+          ><a href="savings.html" aria-current="page">Savings Demo</a>
         </nav>
+        <span class="tg-demo-badge">Demo environment — mock data</span>
       </div>
     </header>
 
     <main id="savings-content">
-      <div class="tg-hero">
-        <p class="tg-kicker">Purchasing analysis · Illustrative data</p>
+      <div class="tg-hero wrap">
+        <p class="eyebrow">Purchasing analysis · Illustrative data</p>
         <h1>How much is your buying list overpaying?</h1>
-        <p>
+        <p class="tg-hero-copy">
           Paste your monthly hardware list. TradeGate matches every line against the
           catalog, finds the original manufacturer, and compares your current unit price
           with the TradeGate source price — per line and across the whole year.
@@ -47,7 +48,7 @@
         </p>
       </div>
 
-      <section aria-labelledby="list-heading">
+      <section class="wrap" aria-labelledby="list-heading">
         <h2 id="list-heading">Your shopping list</h2>
         <p class="tg-muted">
           Pre-loaded with an example enterprise list — edit the names, quantities and
@@ -55,7 +56,7 @@
         </p>
         <div class="tg-error" id="load-error" role="alert" hidden>
           <p id="load-error-text"></p>
-          <button class="tg-button" type="button" id="retry-load">Retry loading catalog</button>
+          <button class="tg-button tg-button-ghost" type="button" id="retry-load">Retry loading catalog</button>
         </div>
         <form id="list-form">
           <div class="tg-table-wrap">
@@ -71,9 +72,9 @@
             <tbody id="list-body"></tbody>
           </table>
           <div class="tg-console-row">
-            <button class="tg-button" type="button" id="add-row">+ Add line</button>
-            <button class="tg-button" type="button" id="reset-list">Reset example list</button>
-            <button class="tg-button" type="submit" id="scan" disabled>Scan catalog</button>
+            <button class="tg-button tg-button-ghost" type="button" id="add-row">+ Add line</button>
+            <button class="tg-button tg-button-ghost" type="button" id="reset-list">Reset example list</button>
+            <button class="tg-button tg-button-primary" type="submit" id="scan" disabled>Scan catalog</button>
             <span class="tg-hint" id="scan-status" aria-live="polite"></span>
           </div>
         </form>
@@ -82,7 +83,7 @@
         </p>
       </section>
 
-      <section aria-labelledby="results-heading" id="results-section" hidden>
+      <section class="wrap" aria-labelledby="results-heading" id="results-section" hidden>
         <h2 id="results-heading">Scan results</h2>
         <div class="tg-table-wrap">
           <table class="tg-table">
@@ -128,9 +129,13 @@
     </main>
 
     <footer class="tg-footer">
-      <div class="tg-footer-inner">
-        <span>© 2026 TradeGate — a Clubins company</span>
-        <span>Illustrative demo data · no real suppliers, prices or lead times</span>
+      <div class="wrap">
+        <span class="tg-demo-badge">Demo environment — mock data</span>
+        <p>© 2026 Clubins · TradeGate is a demo concept, not a live product.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Overview</a><a href="api-docs.html">API Demo</a
+          ><a href="savings.html">Savings Demo</a>
+        </nav>
       </div>
     </footer>
 

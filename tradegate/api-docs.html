@@ -8,35 +8,36 @@
       name="description"
       content="TradeGate demo API documentation: product search, original-manufacturer matching and marketplace offer comparison on illustrative mock data — try it live in the browser."
     />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#060606" />
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/tradegate.css" />
     <link rel="stylesheet" href="assets/demo.css" />
   </head>
   <body>
     <a class="skip-link" href="#api-content">Skip to content</a>
 
     <header class="tg-header">
-      <div class="tg-header-inner">
-        <a class="tg-wordmark" href="./">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6" />
+      <div class="wrap tg-nav">
+        <a class="tg-wordmark" href="index.html" aria-label="TradeGate — home">
+          <svg viewBox="0 0 24 30" aria-hidden="true">
+            <path d="M12 1 23 15 12 29 1 15Z" fill="none" stroke="currentColor" />
+            <path d="m12 7 6 8-6 8-6-8Z" fill="currentColor" />
           </svg>
           TradeGate
         </a>
-        <span class="tg-badge"><span aria-hidden="true">●</span> Demo environment — mock data</span>
-        <nav class="tg-nav" aria-label="Main">
-          <a href="./">Overview</a>
-          <a href="api-docs.html" aria-current="page">API Demo</a>
-          <a href="savings.html">Savings Demo</a>
+        <nav class="tg-nav-links" aria-label="Main navigation">
+          <a href="index.html">Overview</a><a href="api-docs.html" aria-current="page">API Demo</a
+          ><a href="savings.html">Savings Demo</a>
         </nav>
+        <span class="tg-demo-badge">Demo environment — mock data</span>
       </div>
     </header>
 
     <main id="api-content">
-      <div class="tg-hero">
-        <p class="tg-kicker">Live API demo · Illustrative data</p>
+      <div class="tg-hero wrap">
+        <p class="eyebrow">Live API demo · Illustrative data</p>
         <h1>The TradeGate API</h1>
-        <p>
+        <p class="tg-hero-copy">
           Three endpoints power the TradeGate flow: find products, collapse dozens of
           marketplace offers into the one factory that originally builds the product, and
           compare supplier pricing side by side. This page runs the real demo service
@@ -49,7 +50,7 @@
         </p>
       </div>
 
-      <section aria-labelledby="datasets-heading">
+      <section class="wrap" aria-labelledby="datasets-heading">
         <h2 id="datasets-heading">Datasets</h2>
         <p class="tg-muted">
           Every response below is computed from three static JSON files — the same files
@@ -83,7 +84,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="endpoints-heading">
+      <section class="wrap" aria-labelledby="endpoints-heading">
         <h2 id="endpoints-heading">Endpoints</h2>
 
         <div class="tg-card">
@@ -271,7 +272,7 @@ const response = await tradeGate.compareOffers("tg-hub-7in1");</code></pre>
         </div>
       </section>
 
-      <section aria-labelledby="console-heading">
+      <section class="wrap" aria-labelledby="console-heading">
         <h2 id="console-heading">Try it</h2>
         <p class="tg-muted">
           Runs against the shipped mock datasets, right here in your browser. Pick an
@@ -302,7 +303,7 @@ const response = await tradeGate.compareOffers("tg-hub-7in1");</code></pre>
                 aria-label="Query or product id"
               />
               <datalist id="console-product-ids"></datalist>
-              <button class="tg-button" type="submit" id="console-run">Run</button>
+              <button class="tg-button tg-button-primary" type="submit" id="console-run">Run</button>
             </div>
           </form>
           <div class="tg-error" id="console-error" role="alert" hidden></div>
@@ -313,9 +314,13 @@ const response = await tradeGate.compareOffers("tg-hub-7in1");</code></pre>
     </main>
 
     <footer class="tg-footer">
-      <div class="tg-footer-inner">
-        <span>© 2026 TradeGate — a Clubins company</span>
-        <span>Illustrative demo data · no real suppliers, prices or lead times</span>
+      <div class="wrap">
+        <span class="tg-demo-badge">Demo environment — mock data</span>
+        <p>© 2026 Clubins · TradeGate is a demo concept, not a live product.</p>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Overview</a><a href="api-docs.html">API Demo</a
+          ><a href="savings.html">Savings Demo</a>
+        </nav>
       </div>
     </footer>
 
