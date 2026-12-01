@@ -13,6 +13,52 @@ Clubins misst Lautstärke, Auslastung und Umgebung in Bars und Clubs und macht d
 betriebsfähige Entscheidungsdaten (Sensorik → Ingest → Dashboard). Diese Seite ist die
 öffentliche Landingpage dafür — gebaut nach dem Blueprint „Clubins Website — Spec“.
 
+## TradeGate — Investor-Demo
+
+`tradegate/` ist ein eigenständiger, TradeGate-gebrandeter Bereich innerhalb dieser
+Site: die investorenorientierte Präsentation der geplanten Hardware-API („Amazon für
+KI-Agenten“). Sie läuft auf denselben self-hosted Fonts, hat aber eigene Design-Tokens
+in `tradegate/assets/tradegate.css` (Messing auf Near-Black statt Violett).
+
+### Die drei Demo-Flows
+
+1. **Produktsuche & Hersteller-Matching** — ein Produkt suchen und den
+   Originalhersteller in China dahinter sehen (Konfidenz-Scores, Sourcing-Hinweise).
+2. **Angebotsvergleich** — Großhandelsangebote nebeneinander vergleichen
+   (Stückpreis, MOQ, Lieferzeit) und sehen, was ein Agent bestellen würde.
+3. **Inventar- & Einkaufsanalyse** — eine Beispiel-Einkaufsliste scannen und die
+   Ersparnis gegenüber Alternativangeboten sehen (der Firmenkunden-Flow).
+
+Die Flows 1 und 2 erreicht man über `api-docs.html`, Flow 3 über `savings.html`
+im Repo-Root; die Landingpages unter `tradegate/` (EN) und `tradegate/de/` (DE)
+verlinken direkt hinein. Alle Demo-Daten sind Mock-Daten und liegen als statisches
+JSON unter `tradegate/api/` — GitHub Pages kann keine serverseitige API hosten,
+die Demo arbeitet rein clientseitig.
+
+### Lokale Vorschau (auch für TradeGate)
+
+Kein Build nötig — einfach einen statischen Server starten:
+
+```sh
+python3 -m http.server 8000
+```
+
+Danach im Browser öffnen: http://localhost:8000 — die TradeGate-Landingpages liegen
+unter http://localhost:8000/tradegate/ (EN) bzw. http://localhost:8000/tradegate/de/ (DE).
+
+### Release-Struktur
+
+TradeGate entsteht über zwei Pull Requests auf den Release-Branch
+`feat/tradegate-investor-demo` (selbst von `main` abgezweigt):
+
+- **PR1 — Landing & Groundwork** (`feat/tradegate-landing`): Landingpages EN/DE,
+  TradeGate-Branding, `.nojekyll`, README, Tests.
+- **PR2 — API-Demo** (`feat/tradegate-demo-api`): Mock-Daten (`tradegate/api/`),
+  `api-docs.html`, `savings.html`, Demo-Logik.
+
+Der Release-Branch wird als Ganzes gegen `main` gemergt, sobald beide PRs grün sind
+und die Investor-QA den Live-Auftritt geprüft hat.
+
 ## Projektzweck
 
 - Ein One-Pager (`index.html`) mit Anker-Navigation (Produkt · Vorteile · Preise · Über uns)
