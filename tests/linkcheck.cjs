@@ -24,14 +24,20 @@ function startServer() {
     proc.on("error", reject);
     // Give the socket a moment; retry until it answers or the process dies.
     let attempts = 0;
+    const giveUp = (message, cause) => {
+      proc.kill(); // no orphaned server when startup fails
+      reject(new Error(message, { cause }));
+    };
     const probe = () => {
       const req = http.get(`${BASE}/`, (res) => {
         res.resume();
         resolve(proc);
       });
-      req.on("error", () => {
-        if (proc.exitCode !== null) return reject(new Error("server died"));
-        if (++attempts > 50) return reject(new Error("server never came up"));
+      req.on("error", (error) => {
+        if (proc.exitCode !== null)
+          return giveUp("server died", error);
+        if (++attempts > 50)
+          return giveUp("server never came up", error);
         setTimeout(probe, 100);
       });
     };
@@ -39,10 +45,12 @@ function startServer() {
   });
 }
 
+const REQ_TIMEOUT_MS = 10_000; // a hanging server must fail the test, not stall it
+
 function get(url) {
   return new Promise((resolve, reject) => {
     http
-      .get(url, (res) => {
+      .get(url, { timeout: REQ_TIMEOUT_MS }, (res) => {
         const chunks = [];
         res.on("data", (chunk) => chunks.push(chunk));
         res.on("end", () =>
@@ -52,7 +60,12 @@ function get(url) {
           }),
         );
       })
-      .on("error", (error) => reject(new Error(`${url}: ${error.message}`, { cause: error })));
+      .on("timeout", function () {
+        this.destroy(new Error(`timeout after ${REQ_TIMEOUT_MS} ms`));
+      })
+      .on("error", (error) =>
+        reject(new Error(`${url}: ${error.message}`, { cause: error })),
+      );
   });
 }
 
