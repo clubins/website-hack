@@ -20,3 +20,5 @@ jobs:
         run: node --check assets/js/main.js
       - name: Relative Pfade, lokale Fonts und Mailto
         run: node --test tests/site.test.cjs
+      - name: TradeGate Demo-Daten und Demo-Logik
+        run: node --test tests/tradegate-api.test.cjs tests/tradegate-savings.test.cjs
